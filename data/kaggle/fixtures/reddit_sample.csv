@@ -1,0 +1,6 @@
+id,title,text,sentiment,created_utc,score_upvotes,num_comments
+1,Hello,This is a great stock tip today,positive,1700000000,120,40
+2,Boring,Markets are flat neutral day,negative,1700003600,2,1
+3,Wow,Amazing earnings beat expectations,positive,1700007200,500,200
+4,Sad,Terrible news for investors,negative,1700010800,5,2
+5,Neutral,Just posting some data here,neutral,1700014400,80,15

@@ -1,0 +1,88 @@
+# Place downloaded Kaggle CSVs under data/kaggle/<folder>/ and adjust globs if paths differ.
+# The loader picks the first existing column from each column_candidates list.
+
+sentiment:
+  # Binary sentiment target: label 1 if raw string matches any (case-insensitive), else 0 if clearly labeled, else NaN (excluded from sentiment training).
+  positive_labels: ["positive", "pos", "1", "happy", "joy", "love", "good", "excellent"]
+  negative_labels: ["negative", "neg", "-1", "sad", "angry", "hate", "bad", "poor"]
+  # If row matches neither list but sentiment column is non-empty, treat as 0 (not positive).
+
+allowed_source_ids:
+  - alyahmed_reddit_sentiment
+  - sohum_multi_platform_sentiment
+
+sources:
+  - id: fixtures_reddit_smoke
+    kaggle_url: "local test CSV (optional)"
+    globs:
+      - "data/kaggle/fixtures/reddit_sample.csv"
+    platform_default: "reddit"
+    subreddit_default: "test"
+    id_columns: ["id"]
+    column_candidates:
+      title: ["title"]
+      text: ["text", "body"]
+      sentiment_raw: ["sentiment"]
+      created_utc: ["created_utc"]
+      score_upvotes: ["score_upvotes", "score"]
+      num_comments: ["num_comments"]
+      like_count: ["like_count"]
+      retweet_count: ["retweet_count"]
+      reply_count: ["reply_count"]
+
+  - id: fixtures_x_smoke
+    kaggle_url: "local test CSV (optional)"
+    globs:
+      - "data/kaggle/fixtures/x_sample.csv"
+    platform_default: "x"
+    subreddit_default: ""
+    id_columns: ["id"]
+    column_candidates:
+      title: ["title"]
+      text: ["text", "body"]
+      sentiment_raw: ["sentiment"]
+      created_utc: ["created_utc"]
+      score_upvotes: ["score"]
+      num_comments: ["num_comments"]
+      like_count: ["like_count"]
+      retweet_count: ["retweet_count"]
+      reply_count: ["reply_count"]
+
+  - id: alyahmed_reddit_sentiment
+    kaggle_url: "https://www.kaggle.com/datasets/alyahmedts13/reddit-sentiment-analysis-dataset-for-nlp-projects"
+    globs:
+      - "data/kaggle/alyahmedts13/**/*.csv"
+      - "data/kaggle/reddit-sentiment*/**/*.csv"
+    platform_default: "reddit"
+    subreddit_default: ""
+    id_columns: ["id", "post_id", "comment_id", "Id", "Unnamed: 0"]
+    column_candidates:
+      title: ["title", "post_title", "Title"]
+      text: ["body", "text", "comment", "Comment", "content", "selftext", "post_content"]
+      sentiment_raw: ["sentiment", "Sentiment", "label", "Label", "polarity"]
+      created_utc: ["created_utc", "timestamp", "date", "Date", "time"]
+      score_upvotes: ["score", "Score", "ups", "upvotes", "upvote"]
+      num_comments: ["num_comments", "comments", "comment_count", "num_comments.1"]
+      like_count: []
+      retweet_count: []
+      reply_count: []
+
+  - id: sohum_multi_platform_sentiment
+    kaggle_url: "https://www.kaggle.com/datasets/sohumgokhale/multi-platform-social-sentiment-evolution"
+    globs:
+      - "data/kaggle/sohumgokhale/**/*.csv"
+      - "data/kaggle/multi-platform*/**/*.csv"
+    platform_default: "x"
+    platform_column_candidates: ["platform", "Platform", "source", "Source", "site"]
+    subreddit_default: ""
+    id_columns: ["post_id", "id", "Id", "tweet_id", "Unnamed: 0"]
+    column_candidates:
+      title: ["title", "Title"]
+      text: ["text", "message", "content", "tweet", "Tweet", "post", "Post", "topic", "location"]
+      sentiment_raw: ["sentiment", "Sentiment", "label", "Label", "emotion", "sentiment_category"]
+      created_utc: ["date", "Date", "timestamp", "Timestamp", "time", "created"]
+      score_upvotes: ["score", "likes", "Likes"]
+      num_comments: ["comments", "num_comments", "replies", "Comments"]
+      like_count: ["likes", "Likes", "favorite_count"]
+      retweet_count: ["retweets", "retweet_count", "shares", "Shares"]
+      reply_count: ["replies", "reply_count"]

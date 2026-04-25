@@ -1,0 +1,5 @@
+id,text,sentiment,created_utc,like_count,retweet_count,reply_count,num_comments
+t1,Love this product launch!!!,positive,1700020000,8000,1200,300,0
+t2,Meh whatever.,negative,1700023600,10,1,0,0
+t3,Best day ever #win,positive,1700027200,50000,8000,2000,0
+t4,Angry at service.,negative,1700030800,50,5,2,0
