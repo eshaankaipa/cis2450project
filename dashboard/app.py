@@ -29,52 +29,245 @@ KAGGLE_CONFIG = PROJECT_ROOT / "config" / "kaggle_sources.yml"
 
 THEME_CSS = """
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
 
-    .stApp { background: #f4f6f9; color: #1f2d3d; }
-    html, body, [class*="css"], .stApp, .stMarkdown, .stText, .stDataFrame, .stTabs {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    :root {
+        --bg-0: #f3f5f8;
+        --bg-1: #f3f5f8;
+        --ink-0: #1f2a37;
+        --ink-1: #455468;
+        --panel: #ffffff;
+        --stroke: #d5dde8;
+        --accent: #0f766e;
+        --accent-strong: #0b5f58;
+        --accent-2: #d97706;
     }
-    .main .block-container { padding-top: 1.0rem; max-width: 1480px; }
+
+    .stApp {
+        color: var(--ink-0);
+        background: var(--bg-0);
+        min-height: 100vh;
+    }
+    html, body, [class*="css"], .stApp, .stMarkdown, .stText, .stDataFrame, .stTabs {
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    }
+    h1, h2, h3, h4, h5 {
+        font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif !important;
+        letter-spacing: -0.02em;
+        color: #1d2939;
+    }
+    [data-testid="stAppViewContainer"] .main {
+        padding-top: 0 !important;
+    }
+    [data-testid="stAppViewContainer"] {
+        padding-top: 0 !important;
+    }
+    .main .block-container {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        max-width: 1480px;
+    }
+    header[data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    #MainMenu,
+    footer {
+        display: none !important;
+    }
     [data-testid="stSidebar"] {
-        background: #f8fafc;
-        border-right: 1px solid #d9e2ec;
-        box-shadow: inset -1px 0 0 rgba(148, 163, 184, 0.2);
+        background: #eef3f9;
+        border-right: 1px solid #ccd8e8;
+        box-shadow: inset -1px 0 0 rgba(45, 86, 129, 0.13);
+    }
+    .sidebar-shell {
+        background: #ffffff;
+        border: 1px solid #cfdbee;
+        border-radius: 0;
+        padding: 0.65rem 0.75rem;
+        margin-bottom: 0.65rem;
+    }
+    .sidebar-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.95rem;
+        color: #1f3b58;
+        margin-bottom: 0.22rem;
+    }
+    .sidebar-note {
+        color: #56718e;
+        font-size: 0.82rem;
+        margin-bottom: 0.12rem;
     }
     [data-testid="stSidebar"] .stMarkdown, [data-testid="stSidebar"] label {
-        color: #334155 !important;
+        color: #27405e !important;
     }
     [data-testid="stSidebar"] [data-baseweb="select"] > div,
     [data-testid="stSidebar"] .stTextInput > div > div > input,
-    [data-testid="stSidebar"] .stNumberInput > div > div > input {
+    [data-testid="stSidebar"] .stNumberInput > div > div > input,
+    [data-testid="stSidebar"] .stMultiSelect > div > div {
         background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #c5d4e5 !important;
         color: #1e293b !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
     }
     [data-testid="stSidebar"] [data-baseweb="tag"] {
-        background: #e2e8f0 !important;
-        color: #0f172a !important;
+        background: #dbeafe !important;
+        color: #1e3a5f !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary,
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary p {
+        color: #000000 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary {
+        background: #ffffff !important;
+        border: 1px solid #cfdbee !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"] details,
+    [data-testid="stSidebar"] [data-testid="stExpander"] details[open],
+    [data-testid="stSidebar"] [data-testid="stExpander"] details > div,
+    [data-testid="stSidebar"] [data-testid="stExpander"] details > div > div {
+        background: #ffffff !important;
+        color: #1e293b !important;
     }
     .top-shell {
+        position: relative;
+        overflow: visible;
         background: #ffffff;
-        border: 1px solid #d9e2ec;
-        border-radius: 8px;
-        padding: 0.65rem 0.9rem;
-        margin-bottom: 0.75rem;
+        border: 1px solid var(--stroke);
+        border-radius: 0;
+        padding: 0.95rem 1.1rem 0.9rem;
+        margin-top: 0 !important;
+        margin-bottom: 0.7rem;
+        box-shadow: none;
+    }
+    .top-shell .title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+        margin-bottom: 0.2rem;
+        text-align: center;
+    }
+    .top-shell .subtitle {
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: #2f485f;
+        margin-bottom: 0;
+        text-align: center;
+        display: inline;
+    }
+    .top-shell .small-note {
+        font-family: 'IBM Plex Sans', sans-serif;
+        color: #4a6076;
+        font-size: 0.92rem;
+        line-height: 1.35;
+        max-width: none;
+        text-align: center;
+        margin-left: 0;
+        margin-right: 0;
+        display: inline;
+    }
+    .top-shell .subline {
+        text-align: center;
     }
     .dashboard-card {
-        background: #ffffff;
-        border: 1px solid #d9e2ec;
-        border-radius: 8px;
+        background: var(--panel);
+        border: 1px solid var(--stroke);
+        border-radius: 0;
         padding: 0.8rem 1rem;
         margin-bottom: 0.6rem;
-        color: #1f2d3d;
-        box-shadow: 0 1px 2px rgba(31,45,61,0.06);
+        color: var(--ink-0);
+        box-shadow: none;
+        animation: none;
     }
-    .dashboard-card .label { color: #52637a; font-size: 0.82rem; margin-bottom: 0.2rem; }
-    .dashboard-card .value { font-size: 1.35rem; font-weight: 700; color: #16325c; }
-    .small-note { color: #5f6c80; font-size: 0.86rem; }
+    .dashboard-card .label {
+        color: #6d5f4d;
+        font-size: 0.79rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+    }
+    .dashboard-card .value {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.38rem;
+        font-weight: 700;
+        color: #124f4a;
+    }
+    .small-note {
+        color: #5f6c80;
+        font-size: 0.86rem;
+    }
+
+    div[data-testid="stHorizontalBlock"] > div:has(.stPlotlyChart),
+    div[data-testid="stHorizontalBlock"] > div:has(.stDataFrame) {
+        background: var(--panel);
+        border: 1px solid var(--stroke);
+        border-radius: 0;
+        padding: 0.35rem 0.4rem;
+        box-shadow: none;
+    }
+    .stDataFrame {
+        border: 1px solid var(--stroke);
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    .stButton > button {
+        border-radius: 0;
+        border: 1px solid #0f766e;
+        background: #0f766e;
+        color: #f8fafc;
+        font-weight: 600;
+        box-shadow: none;
+        transition: opacity 120ms ease;
+    }
+    .stButton > button:hover {
+        opacity: 0.98;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 0.35rem;
+        border-bottom: 1px solid #d7c9b7;
+        padding-bottom: 0.15rem;
+    }
+    .stTabs [data-baseweb="tab"] {
+        background: #ffffff;
+        border: 1px solid #dccfbc;
+        border-radius: 0;
+        color: #42556a;
+        font-weight: 600;
+        padding: 0.35rem 0.85rem;
+    }
+    .stTabs [aria-selected="true"] {
+        color: #0f766e !important;
+        border-color: #84b6b0 !important;
+        background: #f2fbf9 !important;
+    }
+    .stTabs [data-baseweb="tab-highlight"] {
+        background-color: #0f766e !important;
+        height: 2px !important;
+    }
+
+    .js-plotly-plot .plotly .modebar {
+        background: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid #d5dde8 !important;
+        border-radius: 0 !important;
+    }
+
+    code, pre {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    }
+
+    @media (max-width: 940px) {
+        .top-shell {
+            border-radius: 0;
+            padding: 0.85rem 0.9rem;
+        }
+        .dashboard-card {
+            border-radius: 0;
+        }
+    }
 </style>
 """
 
@@ -154,18 +347,26 @@ def _metric_card(label: str, value: str) -> str:
 def _styled_chart(fig: go.Figure) -> go.Figure:
     fig.update_layout(
         template="plotly_white",
-        paper_bgcolor="#ffffff",
-        plot_bgcolor="#ffffff",
-        font=dict(color="#1f2d3d"),
-        margin=dict(l=30, r=20, t=50, b=30),
-        legend=dict(
-            bgcolor="rgba(255,255,255,0.95)",
-            bordercolor="#e2e8f0",
-            borderwidth=1,
-            font=dict(color="#1f2d3d"),
+        paper_bgcolor="rgba(255,255,255,0.0)",
+        plot_bgcolor="#fffdfa",
+        font=dict(color="#2a3847", family="IBM Plex Sans"),
+        margin=dict(l=30, r=20, t=70, b=30),
+        title=dict(
+            x=0.01,
+            xanchor="left",
+            y=0.94,
+            yanchor="top",
+            pad=dict(t=0, b=0),
+            font=dict(family="Space Grotesk", size=18, color="#1d2939"),
         ),
-        xaxis=dict(gridcolor="#e2e8f0", linecolor="#cbd5e1", zerolinecolor="#cbd5e1"),
-        yaxis=dict(gridcolor="#e2e8f0", linecolor="#cbd5e1", zerolinecolor="#cbd5e1"),
+        legend=dict(
+            bgcolor="rgba(255,255,255,0.85)",
+            bordercolor="#ddd0bd",
+            borderwidth=1,
+            font=dict(color="#2a3847"),
+        ),
+        xaxis=dict(gridcolor="#e8ded0", linecolor="#d8c9b4", zerolinecolor="#d8c9b4"),
+        yaxis=dict(gridcolor="#e8ded0", linecolor="#d8c9b4", zerolinecolor="#d8c9b4"),
     )
     return fig
 
@@ -177,6 +378,36 @@ def _source_counts(df: pd.DataFrame) -> pd.Series:
     vc = vc[~vc.index.str.startswith("fixtures_")]
     vc = vc[vc.index.str.len() > 0]
     return vc
+
+
+def _fmt_metric(val: float | int | None, decimals: int = 3) -> str:
+    if val is None:
+        return "n/a"
+    try:
+        n = float(val)
+    except (TypeError, ValueError):
+        return "n/a"
+    if np.isnan(n):
+        return "n/a"
+    if decimals == 0:
+        return f"{int(round(n)):,}"
+    return f"{n:.{decimals}f}"
+
+
+def _model_summary_panel(mv: dict | None, ms: dict | None) -> None:
+    vc1, vc2 = st.columns(2)
+    with vc1:
+        st.markdown("#### Virality")
+        v_metrics = (mv or {}).get("rf", {}) if isinstance(mv, dict) else {}
+        st.markdown(_metric_card("Accuracy", _fmt_metric(v_metrics.get("accuracy"))), unsafe_allow_html=True)
+        st.markdown(_metric_card("F1", _fmt_metric(v_metrics.get("f1"))), unsafe_allow_html=True)
+        st.markdown(_metric_card("Log Loss", _fmt_metric(v_metrics.get("log_loss"))), unsafe_allow_html=True)
+    with vc2:
+        st.markdown("#### Sentiment")
+        s_metrics = (ms or {}).get("rf", {}) if isinstance(ms, dict) else {}
+        st.markdown(_metric_card("Accuracy", _fmt_metric(s_metrics.get("accuracy"))), unsafe_allow_html=True)
+        st.markdown(_metric_card("F1", _fmt_metric(s_metrics.get("f1"))), unsafe_allow_html=True)
+        st.markdown(_metric_card("Log Loss", _fmt_metric(s_metrics.get("log_loss"))), unsafe_allow_html=True)
 
 
 def _predict_panel(mv: dict | None, ms: dict | None) -> None:
@@ -216,9 +447,9 @@ def _predict_panel(mv: dict | None, ms: dict | None) -> None:
     elif up is not None and not _ocr_ok():
         st.warning("OCR unavailable: install Tesseract and pytesseract for screenshot text extraction.")
     text = st.text_area("Text to analyze", height=120, key="try_text")
-    if st.button("Run analysis", type="primary", use_container_width=True):
+    if st.button("Run analysis", type="primary", width="stretch"):
         if not str(text).strip():
-            st.warning("Enter text or upload screenshot first.")
+            st.info("Enter text or upload screenshot first.")
             return
         from src.predict import predict_proba_sentiment, predict_proba_viral
         c1, c2, c3 = st.columns(3)
@@ -255,8 +486,13 @@ def main() -> None:
     st.set_page_config(page_title="Social Virality Dashboard", layout="wide", initial_sidebar_state="expanded")
     st.markdown(THEME_CSS, unsafe_allow_html=True)
     st.markdown(
-        '<div class="top-shell"><strong>Dashboard</strong> · Social Virality & Sentiment'
-        '<div class="small-note">Salesforce-style layout: KPI cards, chart tiles, and guided filters.</div></div>',
+        '<div class="top-shell">'
+        '<div class="title">Social Virality and Sentiment Intelligence Dashboard</div>'
+        '<div class="subline">'
+        '<span class="subtitle">Operational View for Dataset Quality, Model Health, and Post-Level Analysis. </span>'
+        '<span class="small-note">Monitor coverage, inspect records, and run guided scoring from a single workspace designed for fast analytical decisions.</span>'
+        '</div>'
+        '</div>',
         unsafe_allow_html=True,
     )
 
@@ -276,28 +512,32 @@ def main() -> None:
         df["source_dataset"] = "unknown"
     allowed_sources = load_allowed_source_ids()
     if allowed_sources:
-        before_n = len(df)
         df = df[df["source_dataset"].isin(allowed_sources)].copy()
-        if len(df) < before_n:
-            st.caption(
-                f"Filtered deprecated/legacy sources: kept {len(df):,} of {before_n:,} rows based on allowed_source_ids."
-            )
 
     src_counts = _source_counts(df)
     min_rows = 50000
     with st.sidebar:
-        st.subheader("Dataset Filters")
-        st.caption("Target: 50,000+ rows per source")
-        if not src_counts.empty:
-            for sid, cnt in src_counts.items():
-                mark = "✅" if cnt >= min_rows else "⚠️"
-                st.write(f"{mark} {sid}: {int(cnt):,}")
-        else:
-            st.warning("No non-fixture source rows found.")
+        st.markdown(
+            '<div class="sidebar-shell"><div class="sidebar-title">Filter Console</div>'
+            '<div class="sidebar-note">Refine the dataset view by platform, source, sentiment, and keyword.</div></div>',
+            unsafe_allow_html=True,
+        )
+        with st.expander("Source Coverage", expanded=False):
+            st.caption("Target: 50,000+ rows per source")
+            if not src_counts.empty:
+                for sid, cnt in src_counts.items():
+                    mark = "Ready" if cnt >= min_rows else "Low"
+                    st.write(f"{sid}: {int(cnt):,} ({mark})")
+            else:
+                st.info("No non-fixture source rows found.")
+
+        st.markdown("#### Scope")
         platforms = sorted(df["platform"].dropna().astype(str).unique().tolist())
         pick_platforms = st.multiselect("Platform", platforms, default=platforms)
         sources = sorted(df["source_dataset"].dropna().astype(str).unique().tolist())
         pick_sources = st.multiselect("Source dataset", sources, default=sources)
+
+        st.markdown("#### Labels and Search")
         if "sent_label" in df.columns:
             sent_choices = ["all", "positive (1)", "not positive (0)"]
             sent_pick = st.selectbox("Sentiment class", sent_choices, index=0)
@@ -334,95 +574,99 @@ def main() -> None:
         merged["viral"] = np.nan
         merged["engagement_score"] = np.nan
 
-    st.markdown("### Source Volume and Label Mix")
-    grp = (
-        merged.assign(viral_label=merged["viral"].map({1.0: "Viral", 0.0: "Not Viral"}).fillna("Unknown"))
-        .groupby(["source_dataset", "viral_label"], dropna=False)
-        .size()
-        .reset_index(name="count")
-    )
-    gcol1, gcol2 = st.columns(2)
-    if len(grp):
-        fig = px.bar(
-            grp,
-            x="source_dataset",
-            y="count",
-            color="viral_label",
-            barmode="stack",
-            color_discrete_map={"Viral": "#4a90e2", "Not Viral": "#9bc2f2", "Unknown": "#b0b8c4"},
-            title="Rows by Source (stacked by virality label)",
-        )
-        with gcol1:
-            st.plotly_chart(_styled_chart(fig), use_container_width=True)
+    tabs = st.tabs(["Overview", "Records", "Analyzer"])
 
-    if "engagement_score" in merged.columns:
-        fig_box = px.box(
-            merged.dropna(subset=["engagement_score"]),
-            x="platform",
-            y="engagement_score",
-            color="platform",
-            title="Engagement Score Spread by Platform",
+    with tabs[0]:
+        st.markdown("### Performance and Coverage")
+        grp = (
+            merged.assign(viral_label=merged["viral"].map({1.0: "Viral", 0.0: "Not Viral"}).fillna("Unknown"))
+            .groupby(["source_dataset", "viral_label"], dropna=False)
+            .size()
+            .reset_index(name="count")
         )
-        with gcol2:
-            st.plotly_chart(_styled_chart(fig_box), use_container_width=True)
+        if len(grp):
+            fig = px.bar(
+                grp,
+                x="source_dataset",
+                y="count",
+                color="viral_label",
+                barmode="stack",
+                color_discrete_map={"Viral": "#0f766e", "Not Viral": "#d97706", "Unknown": "#9ca3af"},
+                title="Rows by Source (stacked by virality label)",
+            )
+            st.plotly_chart(_styled_chart(fig), width="stretch")
 
-    gcol3, gcol4 = st.columns(2)
-    if "sent_label" in merged.columns:
-        sl = pd.to_numeric(merged["sent_label"], errors="coerce")
-        dist = pd.DataFrame(
-            {
-                "class": ["Positive (1)", "Not Positive (0)", "Unlabeled"],
-                "count": [int((sl == 1).sum()), int((sl == 0).sum()), int(sl.isna().sum())],
-            }
-        )
-        fig2 = px.pie(
-            dist,
-            names="class",
-            values="count",
-            title="Sentiment Label Coverage",
-            color="class",
-            color_discrete_map={
-                "Positive (1)": "#5cb85c",
-                "Not Positive (0)": "#f0ad4e",
-                "Unlabeled": "#c3c9d1",
-            },
-        )
-        with gcol3:
-            st.plotly_chart(_styled_chart(fig2), use_container_width=True)
+        _model_summary_panel(mv, ms)
 
-        raw_counts = (
-            merged["sentiment_raw"]
-            .fillna("")
-            .astype(str)
-            .str.strip()
-            .replace("", "unlabeled")
-            .value_counts()
-            .head(12)
-            .reset_index()
-        )
-        raw_counts.columns = ["sentiment_raw", "count"]
-        fig_tree = px.treemap(
-            raw_counts,
-            path=["sentiment_raw"],
-            values="count",
-            title="Top Raw Sentiment Labels",
-        )
-        with gcol4:
-            st.plotly_chart(_styled_chart(fig_tree), use_container_width=True)
+        row2c1, row2c2 = st.columns(2)
+        with row2c1:
+            if "engagement_score" in merged.columns:
+                fig_box = px.box(
+                    merged.dropna(subset=["engagement_score"]),
+                    x="platform",
+                    y="engagement_score",
+                    color="platform",
+                    title="Engagement Score Spread<br>by Platform",
+                )
+                st.plotly_chart(_styled_chart(fig_box), width="stretch")
+        with row2c2:
+            if "sent_label" in merged.columns:
+                sl = pd.to_numeric(merged["sent_label"], errors="coerce")
+                dist = pd.DataFrame(
+                    {
+                        "class": ["Positive (1)", "Not Positive (0)", "Unlabeled"],
+                        "count": [int((sl == 1).sum()), int((sl == 0).sum()), int(sl.isna().sum())],
+                    }
+                )
+                fig2 = px.pie(
+                    dist,
+                    names="class",
+                    values="count",
+                    title="Sentiment Label<br>Coverage",
+                    color="class",
+                    color_discrete_map={
+                        "Positive (1)": "#0f766e",
+                        "Not Positive (0)": "#d97706",
+                        "Unlabeled": "#9ca3af",
+                    },
+                )
+                st.plotly_chart(_styled_chart(fig2), width="stretch")
 
-    st.markdown("### Record Explorer")
-    table = merged[[
-        "source_dataset", "platform", "subreddit", "viral", "sent_label", "engagement_score", "text"
-    ]].copy()
-    table["text"] = table["text"].astype(str).str.slice(0, 220)
-    st.dataframe(
-        table.sort_values(["source_dataset", "platform"]).head(1000),
-        use_container_width=True,
-        hide_index=True,
-        height=360,
-    )
+        if "sentiment_raw" in merged.columns:
+            raw_counts = (
+                merged["sentiment_raw"]
+                .fillna("")
+                .astype(str)
+                .str.strip()
+                .replace("", "unlabeled")
+                .value_counts()
+                .head(12)
+                .reset_index()
+            )
+            raw_counts.columns = ["sentiment_raw", "count"]
+            fig_tree = px.treemap(
+                raw_counts,
+                path=["sentiment_raw"],
+                values="count",
+                title="Top Raw Sentiment Labels",
+            )
+            st.plotly_chart(_styled_chart(fig_tree), width="stretch")
 
-    _predict_panel(mv, ms)
+    with tabs[1]:
+        st.markdown("### Record Explorer")
+        table = merged[[
+            "source_dataset", "platform", "subreddit", "viral", "sent_label", "engagement_score", "text"
+        ]].copy()
+        table["text"] = table["text"].astype(str).str.slice(0, 220)
+        st.dataframe(
+            table.sort_values(["source_dataset", "platform"]).head(1000),
+            width="stretch",
+            hide_index=True,
+            height=520,
+        )
+
+    with tabs[2]:
+        _predict_panel(mv, ms)
 
 
 if __name__ == "__main__":
