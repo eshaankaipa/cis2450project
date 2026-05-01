@@ -320,6 +320,71 @@ def section_title(title: str, subtitle: str) -> None:
     st.caption(subtitle)
 
 
+def render_single_post_output(
+    text: str,
+    artifacts: dict[str, Any],
+    feature_terms: dict[str, Any],
+    ui: dict[str, int | float],
+) -> None:
+    result = predict_single_post(text, artifacts)
+    c1, c2 = st.columns(2)
+    c1.metric(
+        "Sentiment",
+        result["sentiment_label"],
+        f"confidence: {result['sentiment_confidence']:.3f}",
+    )
+    c2.metric(
+        "Virality",
+        result["virality_label"],
+        f"confidence: {result['virality_confidence']:.3f}",
+    )
+    st.write(f"Virality probability: {result['virality_probability']:.4f}")
+    st.progress(min(max(result["virality_probability"], 0.0), 1.0))
+
+    probs_df = pd.DataFrame(
+        {
+            "label": list(result["sentiment_probs"].keys()),
+            "probability": list(result["sentiment_probs"].values()),
+        }
+    )
+    prob_chart = (
+        alt.Chart(probs_df)
+        .mark_bar()
+        .encode(
+            x=alt.X("label:N", title="Sentiment label"),
+            y=alt.Y("probability:Q", title="Probability"),
+            tooltip=["label", alt.Tooltip("probability:Q", format=".3f")],
+        )
+        .properties(title="Sentiment probability distribution")
+    )
+    st.altair_chart(
+        style_chart(prob_chart, ui, height=int(ui["chart_medium"])),
+        use_container_width=True,
+    )
+
+    ft_sentiment = feature_terms.get("sentiment", {}).get(result["sentiment_label"], [])
+    ft_virality = feature_terms.get("virality", {}).get(
+        "viral" if result["virality_label"] == "viral" else "not_viral", []
+    )
+    a1, a2 = st.columns(2)
+    with a1:
+        st.markdown("**Top sentiment terms**")
+        st.dataframe(
+            pd.DataFrame(ft_sentiment[:10]),
+            use_container_width=True,
+            hide_index=True,
+            height=int(ui["table_small"]),
+        )
+    with a2:
+        st.markdown("**Top virality terms**")
+        st.dataframe(
+            pd.DataFrame(ft_virality[:10]),
+            use_container_width=True,
+            hide_index=True,
+            height=int(ui["table_small"]),
+        )
+
+
 def extract_report_metric(
     report: dict[str, Any], label: str, metric_name: str
 ) -> float | None:
@@ -474,70 +539,22 @@ def main() -> None:
                     st.warning("Please enter some text.")
                     st.stop()
 
-                result = predict_single_post(user_text.strip(), artifacts)
-                c1, c2 = st.columns(2)
-                c1.metric(
-                    "Sentiment",
-                    result["sentiment_label"],
-                    f"confidence: {result['sentiment_confidence']:.3f}",
-                )
-                c2.metric(
-                    "Virality",
-                    result["virality_label"],
-                    f"confidence: {result['virality_confidence']:.3f}",
-                )
-                st.write(f"Virality probability: {result['virality_probability']:.4f}")
-                st.progress(min(max(result["virality_probability"], 0.0), 1.0))
-
-                probs_df = pd.DataFrame(
-                    {
-                        "label": list(result["sentiment_probs"].keys()),
-                        "probability": list(result["sentiment_probs"].values()),
-                    }
-                )
-                prob_chart = (
-                    alt.Chart(probs_df)
-                    .mark_bar()
-                    .encode(
-                        x=alt.X("label:N", title="Sentiment label"),
-                        y=alt.Y("probability:Q", title="Probability"),
-                        tooltip=["label", alt.Tooltip("probability:Q", format=".3f")],
-                    )
-                    .properties(title="Sentiment probability distribution")
-                )
-                st.altair_chart(
-                    style_chart(prob_chart, ui, height=int(ui["chart_medium"])),
-                    use_container_width=True,
-                )
-
-                ft_sentiment = (
-                    feature_terms.get("sentiment", {}).get(result["sentiment_label"], [])
-                )
-                ft_virality = feature_terms.get("virality", {}).get(
-                    "viral" if result["virality_label"] == "viral" else "not_viral", []
-                )
-                a1, a2 = st.columns(2)
-                with a1:
-                    st.markdown("**Top sentiment terms**")
-                    st.dataframe(
-                        pd.DataFrame(ft_sentiment[:10]),
-                        use_container_width=True,
-                        hide_index=True,
-                        height=int(ui["table_small"]),
-                    )
-                with a2:
-                    st.markdown("**Top virality terms**")
-                    st.dataframe(
-                        pd.DataFrame(ft_virality[:10]),
-                        use_container_width=True,
-                        hide_index=True,
-                        height=int(ui["table_small"]),
-                    )
+                render_single_post_output(user_text.strip(), artifacts, feature_terms, ui)
         else:
             uploaded = st.file_uploader("Upload .txt or .csv", type=["txt", "csv"])
             if uploaded is None:
                 st.info("Upload a file to run batch predictions.")
             else:
+                file_name = uploaded.name.lower()
+                if file_name.endswith(".txt"):
+                    txt_content = uploaded.getvalue().decode("utf-8", errors="ignore").strip()
+                    if not txt_content:
+                        st.warning("Uploaded .txt file is empty.")
+                        st.stop()
+                    st.info("Scoring uploaded .txt as a single post (same output as Single post mode).")
+                    render_single_post_output(txt_content, artifacts, feature_terms, ui)
+                    st.stop()
+
                 try:
                     posts_df = parse_uploaded_posts(uploaded)
                 except Exception as exc:  # noqa: BLE001
