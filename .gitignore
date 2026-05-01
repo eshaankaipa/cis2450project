@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large local data/model artifacts
+*.csv
+*.parquet
+*.joblib
+data/processed/
+models/
+
+# Keep small docs/config by default; explicitly unignore if needed later
